@@ -10,8 +10,7 @@ nixPkgs = [
     "php82Extensions.ctype",
     "php82Extensions.fileinfo",
     "php82Extensions.gd",
-    "php82Extensions.curl",
-    "composer"
+    "php82Extensions.curl"
 ]
 
 [phases.build]
