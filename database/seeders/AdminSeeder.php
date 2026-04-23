@@ -9,11 +9,13 @@ class AdminSeeder extends Seeder
 {
     public function run(): void
     {
-        User::create([
-            'name'     => 'Administrador',
-            'email'    => 'admin@ayuntamiento.es',
-            'password' => bcrypt('pruebaprueba'),
-            'role'     => 'admin',
-        ]);
+        User::firstOrCreate(
+            ['email' => 'admin@ayuntamiento.es'],
+            [
+                'name'     => 'Administrador',
+                'password' => bcrypt('tu_contraseña'),
+                'role'     => 'admin',
+            ]
+        );
     }
 }
