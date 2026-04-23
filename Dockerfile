@@ -14,4 +14,4 @@ RUN composer install --no-dev --optimize-autoloader
 
 EXPOSE 8080
 
-CMD php artisan migrate --force && php artisan storage:link && php artisan optimize:clear && php -S 0.0.0.0:${PORT:-8080} -t public
+CMD php artisan migrate --force && php artisan storage:link && php artisan optimize:clear && php -S 0.0.0.0:${PORT:-8000} -t public
