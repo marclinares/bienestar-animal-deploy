@@ -13,14 +13,13 @@
         </div>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-        <div class="bg-white p-6 rounded-3xl border border-[#F0DEC4] shadow-sm flex items-center gap-5 hover:shadow-md transition-shadow">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12"> <div class="bg-white p-6 rounded-3xl border border-[#F0DEC4] shadow-sm flex items-center gap-5 hover:shadow-md transition-shadow">
             <div class="p-4 bg-[#F5E6D3] rounded-2xl text-[#7A4F2D]">
                 <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" stroke-width="2"/></svg>
             </div>
             <div>
                 <span class="block text-3xl font-bold text-[#4A2810] leading-none">{{ $totalColonias }}</span>
-                <span class="text-[10px] font-bold uppercase tracking-[2px] text-[#7A4F2D]/60 mt-1 block">Colonias Felinas</span>
+                <span class="text-[10px] font-bold uppercase tracking-[2px] text-[#7A4F2D]/60 mt-1 block">Colonias</span>
             </div>
         </div>
 
@@ -30,7 +29,7 @@
             </div>
             <div>
                 <span class="block text-3xl font-bold text-[#4A2810] leading-none">{{ $totalGatos }}</span>
-                <span class="text-[10px] font-bold uppercase tracking-[2px] text-[#7A4F2D]/60 mt-1 block">Gatos Registrados</span>
+                <span class="text-[10px] font-bold uppercase tracking-[2px] text-[#7A4F2D]/60 mt-1 block">Gatos</span>
             </div>
         </div>
 
@@ -40,7 +39,17 @@
             </div>
             <div>
                 <span class="block text-3xl font-bold text-[#4A2810] leading-none">{{ $totalPerros }}</span>
-                <span class="text-[10px] font-bold uppercase tracking-[2px] text-[#7A4F2D]/60 mt-1 block">Perros en Adopción</span>
+                <span class="text-[10px] font-bold uppercase tracking-[2px] text-[#7A4F2D]/60 mt-1 block">Perros</span>
+            </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-3xl border border-[#F0DEC4] shadow-sm flex items-center gap-5 hover:shadow-md transition-shadow">
+            <div class="p-4 bg-orange-100 rounded-2xl text-orange-600">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10l4 4v10a2 2 0 01-2 2zM7 8h5m-5 4h10m-10 4h10" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+                <span class="block text-3xl font-bold text-[#4A2810] leading-none">{{ $totalNoticias ?? 0 }}</span>
+                <span class="text-[10px] font-bold uppercase tracking-[2px] text-[#7A4F2D]/60 mt-1 block">Noticias</span>
             </div>
         </div>
     </div>
@@ -50,6 +59,22 @@
         
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
             
+            <a href="{{ route('admin.noticias.index') }}" class="group relative overflow-hidden bg-orange-600 p-10 rounded-[2.5rem] shadow-xl hover:scale-[1.01] transition-all">
+                <div class="relative z-10">
+                    <h3 class="text-3xl font-serif font-bold text-white mb-3">Noticias y Avisos</h3>
+                    <p class="text-white/80 text-sm mb-8 max-w-xs leading-relaxed">
+                        Publica noticias, eventos del centro y avisos importantes para la ciudadanía.
+                    </p>
+                    <div class="inline-flex items-center gap-3 bg-white px-6 py-3 rounded-xl text-orange-600 font-bold text-xs uppercase tracking-widest group-hover:bg-[#4A2810] group-hover:text-white transition-colors">
+                        Gestionar Noticias
+                        <span>📰</span>
+                    </div>
+                </div>
+                <div class="absolute right-[-20px] bottom-[-20px] opacity-10 group-hover:rotate-12 transition-transform duration-500 text-white">
+                    <svg class="w-48 h-48 fill-current" viewBox="0 0 24 24"><path d="M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM14 17H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                </div>
+            </a>
+
             <a href="{{ route('colonias.index') }}" class="group relative overflow-hidden bg-[#7A4F2D] p-10 rounded-[2.5rem] shadow-xl hover:scale-[1.01] transition-all">
                 <div class="relative z-10">
                     <h3 class="text-3xl font-serif font-bold text-[#F5E6D3] mb-3">Colonias</h3>

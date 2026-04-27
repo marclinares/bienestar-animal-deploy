@@ -50,46 +50,52 @@
     </div>
 </div>
 
+
+
 <div class="mb-20">
-    <div class="flex items-center gap-4 mb-10">
-        <div class="h-[2px] flex-grow bg-[#E8937A]/30"></div>
-        <h2 class="text-2xl font-serif font-bold text-[#4A2810] px-4 text-center">Trámites y Servicios</h2>
-        <div class="h-[2px] flex-grow bg-[#E8937A]/30"></div>
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div>
+            <span class="text-[#D94F3D] font-bold text-xs uppercase tracking-[3px] mb-2 block">Actualidad</span>
+            <h2 class="text-3xl font-serif font-bold text-[#4A2810]">Últimas Noticias y Avisos</h2>
+        </div>
+        <a href="{{ route('noticias.public') }}" class="text-[#7A4F2D] font-bold text-[10px] uppercase tracking-widest flex items-center gap-2 group">
+            Ver todas las noticias 
+            <span class="bg-[#F0DEC4] w-8 h-8 rounded-full flex items-center justify-center group-hover:bg-[#D94F3D] group-hover:text-white transition-all transform group-hover:translate-x-1">→</span>
+        </a>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="bg-white p-8 rounded-2xl border border-[#7A4F2D]/10 hover:border-[#D94F3D]/40 transition-all shadow-sm">
-            <div class="w-12 h-12 bg-[#F5E6D3] rounded-full flex items-center justify-center mb-6 text-[#7A4F2D]">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+        @forelse($noticias as $noticia)
+            <article class="group bg-white rounded-3xl overflow-hidden border border-[#7A4F2D]/10 hover:shadow-xl transition-all duration-500 flex flex-col">
+                <div class="relative h-48 overflow-hidden">
+                    @if($noticia->imagen)
+                        <img src="{{ asset('storage/' . $noticia->imagen) }}" alt="{{ $noticia->titulo }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    @else
+                        <div class="w-full h-full bg-[#F5E6D3] flex items-center justify-center text-2xl">📰</div>
+                    @endif
+                    <div class="absolute bottom-4 left-4">
+                        <span class="bg-white/90 backdrop-blur-sm text-[#4A2810] text-[9px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-lg shadow-sm">
+                            {{ $noticia->created_at->format('d M, Y') }}
+                        </span>
+                    </div>
+                </div>
+                <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-lg font-serif font-bold text-[#4A2810] mb-3 group-hover:text-[#D94F3D] transition-colors line-clamp-2">
+                        {{ $noticia->titulo }}
+                    </h3>
+                    <p class="text-[#7A4F2D]/70 text-xs leading-relaxed mb-6 line-clamp-2">
+                        {{ $noticia->resumen }}
+                    </p>
+                    <a href="{{ route('noticias.show', $noticia->slug) }}" class="mt-auto text-[#D94F3D] font-bold text-[10px] uppercase tracking-widest flex items-center gap-2">
+                        Leer más <span>→</span>
+                    </a>
+                </div>
+            </article>
+        @empty
+            <div class="col-span-full bg-white/50 border-2 border-dashed border-[#7A4F2D]/10 rounded-3xl py-12 text-center">
+                <p class="text-[#7A4F2D]/50 italic text-sm font-serif">Próximamente publicaremos nuevas actualizaciones.</p>
             </div>
-            <h3 class="text-xl font-bold text-[#4A2810] mb-3">Censo Municipal</h3>
-            <p class="text-[#7A4F2D]/80 text-sm leading-relaxed mb-6">Información sobre la obligatoriedad del registro de animales de compañía y el chip de identificación.</p>
-            <a href="#" class="text-[#D94F3D] font-bold text-xs uppercase tracking-widest flex items-center gap-2">
-                Saber más <span class="text-lg">→</span>
-            </a>
-        </div>
-
-        <div class="bg-white p-8 rounded-2xl border border-[#7A4F2D]/10 hover:border-[#D94F3D]/40 transition-all shadow-sm">
-            <div class="w-12 h-12 bg-[#F5E6D3] rounded-full flex items-center justify-center mb-6 text-[#7A4F2D]">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
-            </div>
-            <h3 class="text-xl font-bold text-[#4A2810] mb-3">Colonias Felinas</h3>
-            <p class="text-[#7A4F2D]/80 text-sm leading-relaxed mb-6">Gestión ética de poblaciones de gatos comunitarios mediante el método CER (Captura, Esterilización y Retorno).</p>
-            <a href="#" class="text-[#D94F3D] font-bold text-xs uppercase tracking-widest flex items-center gap-2">
-                Ver protocolo <span class="text-lg">→</span>
-            </a>
-        </div>
-
-        <div class="bg-white p-8 rounded-2xl border border-[#7A4F2D]/10 hover:border-[#D94F3D]/40 transition-all shadow-sm">
-            <div class="w-12 h-12 bg-[#F5E6D3] rounded-full flex items-center justify-center mb-6 text-[#7A4F2D]">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
-            </div>
-            <h3 class="text-xl font-bold text-[#4A2810] mb-3">Denuncia de Maltrato</h3>
-            <p class="text-[#7A4F2D]/80 text-sm leading-relaxed mb-6">Canal oficial para informar sobre situaciones de abandono o maltrato animal de forma confidencial.</p>
-            <a href="#" class="text-[#D94F3D] font-bold text-xs uppercase tracking-widest flex items-center gap-2">
-                Informar ahora <span class="text-lg">→</span>
-            </a>
-        </div>
+        @endforelse
     </div>
 </div>
 

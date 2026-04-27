@@ -91,6 +91,7 @@
                     <a href="/" class="nav-link hover:text-chocolate transition-colors">Inicio</a>
                     <a href="/adopcion/perros" class="nav-link hover:text-chocolate transition-colors">Perros</a>
                     <a href="/adopcion/gatos" class="nav-link hover:text-chocolate transition-colors">Gatos</a>
+                    <a href="{{ route('noticias.public') }}" class="nav-link hover:text-chocolate transition-colors">Noticias</a>
                     <a href="/contacto" class="nav-link hover:text-chocolate transition-colors border-r border-marron/10 pr-8">Contacto</a>
                 </div>
 
@@ -132,6 +133,7 @@
                     <a href="/" class="p-4 bg-crema/20 rounded-xl">Inicio</a>
                     <a href="/adopcion/perros" class="p-4 bg-crema/20 rounded-xl">Perros</a>
                     <a href="/adopcion/gatos" class="p-4 bg-crema/20 rounded-xl">Gatos</a>
+                    <a href="{{ route('noticias.public') }}" class="p-4 bg-crema/20 rounded-xl">Noticias</a>
                     <a href="/contacto" class="p-4 bg-crema/20 rounded-xl">Contacto</a>
                 </div>
                 @guest
@@ -145,7 +147,7 @@
         <nav class="flex mb-12" aria-label="Breadcrumb">
             <ol class="flex items-center space-x-3 text-[10px] font-bold uppercase tracking-[2px]">
                 <li>
-                    <a href="#" class="text-marron/40 hover:text-marron transition-colors">Ayuntamiento</a>
+                    <a href="/" class="text-marron/40 hover:text-marron transition-colors">Ayuntamiento</a>
                 </li>
                 <li class="text-marron/20">
                     <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path></svg>
@@ -183,7 +185,7 @@
                     <ul class="text-sm space-y-4 font-medium">
                         <li><a href="#" class="opacity-60 hover:opacity-100 hover:text-salmon transition-all flex items-center gap-2"><span>→</span> Censo de ADN</a></li>
                         <li><a href="#" class="opacity-60 hover:opacity-100 hover:text-salmon transition-all flex items-center gap-2"><span>→</span> Gestión CER Gatos</a></li>
-                        <li><a href="#" class="opacity-60 hover:opacity-100 hover:text-salmon transition-all flex items-center gap-2"><span>→</span> Portal Adopción</a></li>
+                        <li><a href="{{ route('noticias.public') }}" class="opacity-60 hover:opacity-100 hover:text-salmon transition-all flex items-center gap-2"><span>→</span> Noticias y Avisos</a></li>
                     </ul>
                 </div>
 

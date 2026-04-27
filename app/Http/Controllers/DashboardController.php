@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Colonia;
 use App\Models\Gato;
 use App\Models\Perro;
+use App\Models\Noticia;
 use App\Models\SolicitudContacto; // El de adopciones
 use App\Models\MensajeContacto;   // <--- ASEGÚRATE DE IMPORTAR EL NUEVO MODELO
 
@@ -17,6 +18,7 @@ class DashboardController extends Controller
         $totalColonias = Colonia::count();
         $totalGatos = Gato::count();
         $totalPerros = Perro::count();
+        $totalNoticias = Noticia::count();
 
         // 2. Contamos las solicitudes de adopción pendientes (coral)
         $solicitudesPendientes = SolicitudContacto::where('leido', false)->count();
@@ -29,7 +31,8 @@ class DashboardController extends Controller
         return view('dashboard', compact(
             'totalColonias', 
             'totalGatos', 
-            'totalPerros', 
+            'totalPerros',
+            'totalNoticias',
             'solicitudesPendientes',
             'mensajesGeneralesPendientes' // <--- PASAMOS LA VARIABLE AQUÍ
         ));
