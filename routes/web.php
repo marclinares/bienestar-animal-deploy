@@ -41,6 +41,14 @@ Route::get('/noticias/{noticia:slug}', [NoticiaController::class, 'show'])->name
 // Contacto específico adopción
 Route::post('/contacto-adopcion', [ContactoController::class, 'store'])->name('contacto.store');
 
+//Selección de idioma
+Route::get('/lang/{locale}', function ($locale) {
+    if (!in_array($locale, ['es', 'ca'])) {
+        abort(400);
+    }
+    session(['locale' => $locale]);
+    return redirect()->back();
+})->name('lang.switch');
 
 // --- ZONA PRIVADA (AYUNTAMIENTO) ---
 Route::middleware(['auth', 'verified'])->group(function () {

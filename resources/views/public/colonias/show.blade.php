@@ -3,20 +3,18 @@
 @section('content')
 
     <style>
-        /* Oculta la barra de desplazamiento */
         .hide-scrollbar::-webkit-scrollbar { display: none; }
         .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         
-        /* Estilos para la expansión de texto */
         .description-container {
             transition: all 0.5s ease-in-out;
-            max-height: 4.5rem; /* Altura de unas 3 líneas */
+            max-height: 4.5rem;
             position: relative;
             overflow: hidden;
         }
         
         .description-container.expanded {
-            max-height: 1000px; /* Suficiente para cualquier descripción */
+            max-height: 1000px;
         }
 
         .fade-overlay {
@@ -43,8 +41,8 @@
     @endif
 
     <div class="mb-12">
-        <a href="{{ route('public.colonias') }}" class="text-marron text-xs font-bold uppercase tracking-widest hover:text-coral transition-colors">← Volver a colonias</a>
-        <h2 class="text-4xl font-serif font-bold text-chocolate mt-4">Gatos en {{ $colonia->nombre }}</h2>
+        <a href="{{ route('public.colonias') }}" class="text-marron text-xs font-bold uppercase tracking-widest hover:text-coral transition-colors">{{ __('layout.gatos_volver') }}</a>
+        <h2 class="text-4xl font-serif font-bold text-chocolate mt-4">{{ __('layout.gatos_titulo') }} {{ $colonia->nombre }}</h2>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
@@ -85,25 +83,25 @@
                 
                 <div class="absolute top-4 left-4 z-10 pointer-events-none">
                     <span class="bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-tighter text-chocolate shadow-sm">
-                        {{ $gato->edad }} años
+                        {{ $gato->edad }} {{ __('layout.gatos_edad') }}
                     </span>
                 </div>
             </div>
             
             <div class="p-6 flex flex-col flex-grow">
                 <h4 class="text-xl font-serif font-bold text-chocolate mb-1">{{ $gato->nombre }}</h4>
-                <p class="text-marron/60 text-[10px] mb-3 uppercase tracking-wider font-bold">{{ $gato->raza ?? 'Común Europeo' }}</p>
+                <p class="text-marron/60 text-[10px] mb-3 uppercase tracking-wider font-bold">{{ $gato->raza ?? __('layout.gatos_comun') }}</p>
                 
                 <div id="desc-container-gato-{{ $gato->id }}" class="description-container mb-2">
                     <p class="text-marron/80 text-sm leading-relaxed italic">
-                        {{ $gato->descripcion ?? 'Sin descripción disponible.' }}
+                        {{ $gato->descripcion ?? __('layout.gatos_sin_descripcion') }}
                     </p>
                     <div class="fade-overlay"></div>
                 </div>
                 
                 @if(strlen($gato->descripcion) > 100)
                     <button onclick="toggleDescription('gato-{{ $gato->id }}')" id="btn-desc-gato-{{ $gato->id }}" class="text-[10px] font-bold uppercase tracking-widest text-coral hover:text-chocolate mb-6 text-left flex items-center gap-1 focus:outline-none">
-                        <span>Leer más</span>
+                        <span>{{ __('layout.gatos_leer_mas') }}</span>
                         <svg class="w-3 h-3 transition-transform" id="icon-desc-gato-{{ $gato->id }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                     </button>
                 @else
@@ -112,7 +110,7 @@
                 
                 <div class="mt-auto">
                     <button onclick="openModal('{{ $gato->nombre }}')" class="w-full bg-coral hover:bg-chocolate text-white py-3 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all shadow-lg shadow-coral/20 focus:outline-none focus:ring-2 focus:ring-coral/50">
-                        Solicitar Información
+                        {{ __('layout.gatos_solicitar') }}
                     </button>
                 </div>
             </div>
@@ -124,26 +122,26 @@
         <div class="bg-crema rounded-[2.5rem] w-full max-w-lg p-10 relative animate-fade-in shadow-2xl border-4 border-white">
             <button onclick="closeModal()" class="absolute top-6 right-6 text-marron hover:rotate-90 transition-transform text-xl focus:outline-none">✕</button>
             
-            <h3 class="text-2xl font-serif font-bold text-chocolate mb-2">Interés en <span id="gatoNombre" class="text-coral"></span></h3>
-            <p class="text-marron/70 text-sm mb-8 italic">Déjanos tus datos y el equipo del Ayuntamiento se pondrá en contacto contigo.</p>
+            <h3 class="text-2xl font-serif font-bold text-chocolate mb-2">{{ __('layout.gatos_modal_titulo') }} <span id="gatoNombre" class="text-coral"></span></h3>
+            <p class="text-marron/70 text-sm mb-8 italic">{{ __('layout.gatos_modal_subtitulo') }}</p>
             
             <form action="{{ route('contacto.store') }}" method="POST" class="space-y-4">
                 @csrf
                 <input type="hidden" name="interesado_en" id="hiddenGatoNombre">
                 <input type="hidden" name="especie" value="gato">
                 
-                <input type="text" name="nombre" placeholder="Tu nombre" class="w-full bg-white border-0 rounded-xl p-4 focus:ring-2 focus:ring-coral outline-none text-sm shadow-sm" required>
+                <input type="text" name="nombre" placeholder="{{ __('layout.gatos_modal_nombre') }}" class="w-full bg-white border-0 rounded-xl p-4 focus:ring-2 focus:ring-coral outline-none text-sm shadow-sm" required>
                 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <input type="email" name="email" placeholder="Tu email" class="w-full bg-white border-0 rounded-xl p-4 focus:ring-2 focus:ring-coral outline-none text-sm shadow-sm" required>
-                    <input type="text" name="telefono" placeholder="Teléfono (opcional)" class="w-full bg-white border-0 rounded-xl p-4 focus:ring-2 focus:ring-coral outline-none text-sm shadow-sm">
+                    <input type="email" name="email" placeholder="{{ __('layout.gatos_modal_email') }}" class="w-full bg-white border-0 rounded-xl p-4 focus:ring-2 focus:ring-coral outline-none text-sm shadow-sm" required>
+                    <input type="text" name="telefono" placeholder="{{ __('layout.gatos_modal_telefono') }}" class="w-full bg-white border-0 rounded-xl p-4 focus:ring-2 focus:ring-coral outline-none text-sm shadow-sm">
                 </div>
 
-                <textarea name="mensaje" placeholder="¿Por qué quieres adoptar o qué información necesitas?" rows="3" class="w-full bg-white border-0 rounded-xl p-4 focus:ring-2 focus:ring-coral outline-none text-sm mt-2 shadow-sm" required></textarea>
+                <textarea name="mensaje" placeholder="{{ __('layout.gatos_modal_mensaje') }}" rows="3" class="w-full bg-white border-0 rounded-xl p-4 focus:ring-2 focus:ring-coral outline-none text-sm mt-2 shadow-sm" required></textarea>
                 
                 <div class="pt-4">
                     <button type="submit" class="w-full bg-marron text-cremaClaro py-4 rounded-xl font-bold uppercase tracking-widest text-xs hover:bg-chocolate transition-all shadow-xl hover:shadow-marron/20 focus:outline-none focus:ring-2 focus:ring-marron/50">
-                        Enviar solicitud
+                        {{ __('layout.gatos_modal_enviar') }}
                     </button>
                 </div>
             </form>
@@ -151,6 +149,9 @@
     </div>
 
     <script>
+        const textoLeerMas = "{{ __('layout.gatos_leer_mas') }}";
+        const textoLeerMenos = "{{ __('layout.gatos_leer_menos') }}";
+
         function openModal(nombre) {
             document.getElementById('gatoNombre').innerText = nombre;
             document.getElementById('hiddenGatoNombre').value = nombre;
@@ -160,7 +161,6 @@
             document.getElementById('contactModal').classList.add('hidden');
         }
 
-        // Función para el carrusel (usando el prefijo 'gato-')
         function moveCarousel(id, direction) {
             const carousel = document.getElementById('carousel-' + id);
             if(!carousel) return;
@@ -170,7 +170,6 @@
             carousel.scrollBy({ left: direction * itemWidth, behavior: 'smooth' });
         }
 
-        // Función para la descripción (usando el prefijo 'gato-')
         function toggleDescription(id) {
             const container = document.getElementById('desc-container-' + id);
             const btnSpan = document.getElementById('btn-desc-' + id)?.querySelector('span');
@@ -181,10 +180,10 @@
             container.classList.toggle('expanded');
             
             if (container.classList.contains('expanded')) {
-                btnSpan.innerText = 'Leer menos';
+                btnSpan.innerText = textoLeerMenos;
                 icon.classList.add('rotate-180');
             } else {
-                btnSpan.innerText = 'Leer más';
+                btnSpan.innerText = textoLeerMas;
                 icon.classList.remove('rotate-180');
             }
         }

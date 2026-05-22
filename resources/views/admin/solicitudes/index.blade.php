@@ -70,14 +70,33 @@
 
                         <td class="px-8 py-6">
                             @if($solicitud->especie === 'gato')
-                                <span class="inline-flex items-center gap-1.5 bg-blue-50 text-blue-700 px-3 py-1 rounded-lg text-[10px] font-bold uppercase border border-blue-100 shadow-sm">
-                                    🐱 Gato: {{ $solicitud->gato_nombre }}
-                                </span>
+                                <div class="flex flex-col gap-1">
+                                    <span class="inline-flex items-center gap-1.5 bg-blue-50 text-blue-700 px-3 py-1 rounded-lg text-[10px] font-bold uppercase border border-blue-100 shadow-sm w-fit">
+                                        🐱 Gato: {{ $solicitud->gato_nombre }}
+                                    </span>
+                                    
+                                    {{-- Buscamos el gato en la colección que enviamos desde el controller --}}
+                                    @php 
+                                        $gatoVinculado = $gatosInfo[$solicitud->gato_nombre] ?? null; 
+                                    @endphp
+
+                                    @if($gatoVinculado && $gatoVinculado->colonia)
+                                        <span class="text-[10px] text-[#7A4F2D] font-bold flex items-center gap-1">
+                                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                            </svg>
+                                            Colonia: {{ $gatoVinculado->colonia->nombre }}
+                                        </span>
+                                    @else
+                                        <span class="text-[9px] text-[#7A4F2D]/50 italic">Colonia no encontrada</span>
+                                    @endif
+                                </div>
                             @else
-                                <span class="inline-flex items-center gap-1.5 bg-orange-50 text-orange-700 px-3 py-1 rounded-lg text-[10px] font-bold uppercase border border-orange-100 shadow-sm">
+                                <span class="inline-flex items-center gap-1.5 bg-orange-50 text-orange-700 px-3 py-1 rounded-lg text-[10px] font-bold uppercase border border-orange-100 shadow-sm w-fit">
                                     🐶 Perro: {{ $solicitud->gato_nombre }}
                                 </span>
                             @endif
+
                             <span class="block text-[9px] text-[#7A4F2D]/50 mt-1 uppercase font-bold tracking-tighter">
                                 {{ $solicitud->created_at->diffForHumans() }}
                             </span>

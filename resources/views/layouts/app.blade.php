@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="{{ app()->getLocale() }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bienestar Animal | Excmo. Ayuntamiento</title>
+    <title>{{ __('layout.portal_titulo') }} | Excmo. Ayuntamiento</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -30,10 +30,8 @@
     </script>
 
     <style>
-        /* Suavizado de scroll */
         html { scroll-behavior: smooth; }
         
-        /* Efecto de subrayado elegante para el menú */
         .nav-link {
             position: relative;
         }
@@ -65,9 +63,9 @@
         <div class="max-w-7xl mx-auto flex justify-between items-center">
             <span class="flex items-center gap-2">
                 <span class="w-1.5 h-1.5 bg-coral rounded-full"></span>
-                Área de Salud y Medio Ambiente
+                {{ __('layout.area') }}
             </span>
-            <span class="hidden md:block opacity-60">Sede Electrónica Oficial</span>
+            <span class="hidden md:block opacity-60">{{ __('layout.sede') }}</span>
         </div>
     </div>
 
@@ -80,19 +78,21 @@
                 </div>
                 <div class="flex flex-col">
                     <h1 class="font-serif font-bold text-xl leading-none text-chocolate tracking-tight">
-                        Bienestar Animal
+                        {{ __('layout.portal_titulo') }}
                     </h1>
-                    <span class="text-[10px] uppercase tracking-[2px] text-coral font-bold mt-1">Portal Municipal</span>
+                    <span class="text-[10px] uppercase tracking-[2px] text-coral font-bold mt-1">
+                        {{ __('layout.portal_subtitulo') }}
+                    </span>
                 </div>
             </a>
 
             <div class="hidden md:flex items-center gap-8">
                 <div class="flex space-x-8 items-center font-bold text-[11px] text-marron/70 uppercase tracking-widest">
-                    <a href="/" class="nav-link hover:text-chocolate transition-colors">Inicio</a>
-                    <a href="/adopcion/perros" class="nav-link hover:text-chocolate transition-colors">Perros</a>
-                    <a href="/adopcion/gatos" class="nav-link hover:text-chocolate transition-colors">Gatos</a>
-                    <a href="{{ route('noticias.public') }}" class="nav-link hover:text-chocolate transition-colors">Noticias</a>
-                    <a href="/contacto" class="nav-link hover:text-chocolate transition-colors border-r border-marron/10 pr-8">Contacto</a>
+                    <a href="/" class="nav-link hover:text-chocolate transition-colors">{{ __('layout.nav_inicio') }}</a>
+                    <a href="/adopcion/perros" class="nav-link hover:text-chocolate transition-colors">{{ __('layout.nav_perros') }}</a>
+                    <a href="/adopcion/gatos" class="nav-link hover:text-chocolate transition-colors">{{ __('layout.nav_gatos') }}</a>
+                    <a href="{{ route('noticias.public') }}" class="nav-link hover:text-chocolate transition-colors">{{ __('layout.nav_noticias') }}</a>
+                    <a href="/contacto" class="nav-link hover:text-chocolate transition-colors border-r border-marron/10 pr-8">{{ __('layout.nav_contacto') }}</a>
                 </div>
 
                 <div class="flex items-center gap-3">
@@ -102,21 +102,39 @@
                                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-coral opacity-75"></span>
                                 <span class="relative inline-flex rounded-full h-2 w-2 bg-coral"></span>
                             </span>
-                            Gestión
+                            {{ __('layout.nav_gestion') }}
                         </a>
                         <form method="POST" action="{{ route('logout') }}" class="inline">
                             @csrf
                             <button type="submit" class="border-2 border-coral/20 hover:border-coral text-coral px-4 py-2 rounded-xl text-[11px] font-bold uppercase tracking-widest transition-all">
-                                Salir
+                                {{ __('layout.nav_salir') }}
                             </button>
                         </form>
                     @endauth
 
                     @guest
                         <a href="/login" class="bg-cremaClaro/50 hover:bg-cremaClaro text-marron px-6 py-2.5 rounded-xl text-[11px] font-bold uppercase tracking-widest transition-all">
-                            Acceso Interno
+                            {{ __('layout.nav_acceso') }}
                         </a>
                     @endguest
+
+                    {{-- Selector de idioma --}}
+                    <div class="flex items-center gap-1 border-l border-marron/10 pl-4 ml-2">
+                        <a href="{{ route('lang.switch', 'es') }}"
+                           class="text-[10px] font-bold uppercase tracking-widest px-2 py-1 rounded-lg transition-all
+                                  {{ app()->getLocale() === 'es' 
+                                     ? 'bg-marron text-cremaClaro' 
+                                     : 'text-marron/50 hover:text-marron' }}">
+                            ES
+                        </a>
+                        <a href="{{ route('lang.switch', 'ca') }}"
+                           class="text-[10px] font-bold uppercase tracking-widest px-2 py-1 rounded-lg transition-all
+                                  {{ app()->getLocale() === 'ca' 
+                                     ? 'bg-marron text-cremaClaro' 
+                                     : 'text-marron/50 hover:text-marron' }}">
+                            VAL
+                        </a>
+                    </div>
                 </div>
             </div>
 
@@ -130,14 +148,31 @@
         <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-marron/5 shadow-inner">
             <div class="px-6 py-8 space-y-6">
                 <div class="grid grid-cols-1 gap-4 font-bold text-marron uppercase tracking-widest text-sm">
-                    <a href="/" class="p-4 bg-crema/20 rounded-xl">Inicio</a>
-                    <a href="/adopcion/perros" class="p-4 bg-crema/20 rounded-xl">Perros</a>
-                    <a href="/adopcion/gatos" class="p-4 bg-crema/20 rounded-xl">Gatos</a>
-                    <a href="{{ route('noticias.public') }}" class="p-4 bg-crema/20 rounded-xl">Noticias</a>
-                    <a href="/contacto" class="p-4 bg-crema/20 rounded-xl">Contacto</a>
+                    <a href="/" class="p-4 bg-crema/20 rounded-xl">{{ __('layout.nav_inicio') }}</a>
+                    <a href="/adopcion/perros" class="p-4 bg-crema/20 rounded-xl">{{ __('layout.nav_perros') }}</a>
+                    <a href="/adopcion/gatos" class="p-4 bg-crema/20 rounded-xl">{{ __('layout.nav_gatos') }}</a>
+                    <a href="{{ route('noticias.public') }}" class="p-4 bg-crema/20 rounded-xl">{{ __('layout.nav_noticias') }}</a>
+                    <a href="/contacto" class="p-4 bg-crema/20 rounded-xl">{{ __('layout.nav_contacto') }}</a>
+
+                    {{-- Selector de idioma móvil --}}
+                    <div class="flex gap-2 pt-2 border-t border-marron/10">
+                        <a href="{{ route('lang.switch', 'es') }}"
+                           class="flex-1 text-center py-3 rounded-xl font-bold text-xs uppercase tracking-widest
+                                  {{ app()->getLocale() === 'es' ? 'bg-marron text-cremaClaro' : 'bg-crema/20 text-marron' }}">
+                            Castellano
+                        </a>
+                        <a href="{{ route('lang.switch', 'ca') }}"
+                           class="flex-1 text-center py-3 rounded-xl font-bold text-xs uppercase tracking-widest
+                                  {{ app()->getLocale() === 'ca' ? 'bg-marron text-cremaClaro' : 'bg-crema/20 text-marron' }}">
+                            Valencià
+                        </a>
+                    </div>
                 </div>
+
                 @guest
-                    <a href="/login" class="block text-center bg-marron text-cremaClaro py-4 rounded-xl font-bold uppercase tracking-widest text-xs shadow-lg">Identificarse</a>
+                    <a href="/login" class="block text-center bg-marron text-cremaClaro py-4 rounded-xl font-bold uppercase tracking-widest text-xs shadow-lg">
+                        {{ __('layout.nav_acceso') }}
+                    </a>
                 @endguest
             </div>
         </div>
@@ -147,12 +182,16 @@
         <nav class="flex mb-12" aria-label="Breadcrumb">
             <ol class="flex items-center space-x-3 text-[10px] font-bold uppercase tracking-[2px]">
                 <li>
-                    <a href="/" class="text-marron/40 hover:text-marron transition-colors">Ayuntamiento</a>
+                    <a href="/" class="text-marron/40 hover:text-marron transition-colors">
+                        {{ __('layout.breadcrumb_ayto') }}
+                    </a>
                 </li>
                 <li class="text-marron/20">
                     <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path></svg>
                 </li>
-                <li class="text-coral bg-coral/5 px-3 py-1 rounded-full">Bienestar Animal</li>
+                <li class="text-coral bg-coral/5 px-3 py-1 rounded-full">
+                    {{ __('layout.breadcrumb_bienestar') }}
+                </li>
             </ol>
         </nav>
 
@@ -163,15 +202,15 @@
 
     <footer class="bg-chocolate text-cremaClaro/90 border-t-4 border-coral">
         <div class="max-w-7xl mx-auto px-6 py-16">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-16 border-b border-white/5 pb-16">
-                
-                <div class="md:col-span-2">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-16 border-b border-white/5 pb-16">
+
+                <div class="md:col-span-1">
                     <div class="flex items-center gap-3 mb-6">
                         <span class="text-2xl">🐾</span>
-                        <h3 class="text-2xl font-serif font-bold text-white">Bienestar Animal</h3>
+                        <h3 class="text-2xl font-serif font-bold text-white">{{ __('layout.portal_titulo') }}</h3>
                     </div>
                     <p class="text-sm leading-relaxed opacity-70 max-w-sm mb-8">
-                        Comprometidos con la protección animal y la convivencia responsable en nuestro municipio. Gestión ética bajo la normativa estatal vigente.
+                        {{ __('layout.footer_descripcion') }}
                     </p>
                     <div class="flex gap-3">
                         <a href="#" class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center hover:bg-coral hover:text-white transition-all">FB</a>
@@ -181,35 +220,58 @@
                 </div>
 
                 <div>
-                    <h4 class="text-[11px] uppercase tracking-[3px] font-bold text-salmon mb-6">Servicios</h4>
-                    <ul class="text-sm space-y-4 font-medium">
-                        <li><a href="#" class="opacity-60 hover:opacity-100 hover:text-salmon transition-all flex items-center gap-2"><span>→</span> Censo de ADN</a></li>
-                        <li><a href="#" class="opacity-60 hover:opacity-100 hover:text-salmon transition-all flex items-center gap-2"><span>→</span> Gestión CER Gatos</a></li>
-                        <li><a href="{{ route('noticias.public') }}" class="opacity-60 hover:opacity-100 hover:text-salmon transition-all flex items-center gap-2"><span>→</span> Noticias y Avisos</a></li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h4 class="text-[11px] uppercase tracking-[3px] font-bold text-salmon mb-6">Ubicación</h4>
+                    <h4 class="text-[11px] uppercase tracking-[3px] font-bold text-salmon mb-6">{{ __('layout.footer_ubicacion') }}</h4>
                     <div class="space-y-4 text-sm">
                         <div class="flex gap-3">
-                            <span class="opacity-40 italic">📍</span>
-                            <p class="opacity-70">Plaza Mayor, 1<br>2ª Planta (Medio Ambiente)</p>
+                            <span class="opacity-40">📍</span>
+                            <p class="opacity-70">{!! __('layout.footer_direccion') !!}</p>
                         </div>
                         <div class="flex gap-3">
-                            <span class="opacity-40 italic">📞</span>
+                            <span class="opacity-40">📞</span>
                             <p class="opacity-70">900 000 000</p>
+                        </div>
+                        <div class="flex gap-3">
+                            <span class="opacity-40">🌐</span>
+                            <a href="#" class="opacity-70 hover:opacity-100 hover:text-salmon transition-all">
+                                www.almussafes.es
+                            </a>
                         </div>
                     </div>
                 </div>
+
+                <div>
+                    <h4 class="text-[11px] uppercase tracking-[3px] font-bold text-salmon mb-6">{{ __('layout.footer_servicios') }}</h4>
+                    <ul class="text-sm space-y-4 font-medium">
+                        <li>
+                            <a href="{{ route('noticias.public') }}" class="opacity-60 hover:opacity-100 hover:text-salmon transition-all flex items-center gap-2">
+                                <span>→</span> {{ __('layout.nav_noticias') }}
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/contacto" class="opacity-60 hover:opacity-100 hover:text-salmon transition-all flex items-center gap-2">
+                                <span>→</span> {{ __('layout.nav_contacto') }}
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/adopcion/perros" class="opacity-60 hover:opacity-100 hover:text-salmon transition-all flex items-center gap-2">
+                                <span>→</span> {{ __('layout.nav_perros') }}
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/adopcion/gatos" class="opacity-60 hover:opacity-100 hover:text-salmon transition-all flex items-center gap-2">
+                                <span>→</span> {{ __('layout.nav_gatos') }}
+                            </a>
+                        </li>
+                    </ul>
+                </div>
             </div>
-            
+
             <div class="mt-12 flex flex-col md:flex-row justify-between items-center text-[10px] font-bold uppercase tracking-widest opacity-40">
-                <p>&copy; 2026 Excmo. Ayuntamiento de la Ciudad.</p>
+                <p>{{ __('layout.footer_derechos') }}</p>
                 <div class="flex gap-8 mt-6 md:mt-0">
-                    <a href="#" class="hover:text-salmon transition-colors">Privacidad</a>
-                    <a href="#" class="hover:text-salmon transition-colors">Cookies</a>
-                    <a href="#" class="hover:text-salmon transition-colors">Accesibilidad</a>
+                    <a href="#" class="hover:text-salmon transition-colors">{{ __('layout.footer_privacidad') }}</a>
+                    <a href="#" class="hover:text-salmon transition-colors">{{ __('layout.footer_cookies') }}</a>
+                    <a href="#" class="hover:text-salmon transition-colors">{{ __('layout.footer_accesibilidad') }}</a>
                 </div>
             </div>
         </div>

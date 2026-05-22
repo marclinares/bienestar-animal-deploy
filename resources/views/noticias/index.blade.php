@@ -9,13 +9,13 @@
 
         <div class="relative z-10 px-8 py-16 md:py-20 text-center">
             <span class="inline-block bg-[#D94F3D]/10 text-[#D94F3D] font-bold text-[10px] uppercase tracking-[4px] px-5 py-2 rounded-full mb-6 border border-[#D94F3D]/20">
-                Comunicación Oficial
+                {{ __('layout.noticias_pub_badge') }}
             </span>
             <h2 class="text-4xl md:text-6xl font-serif font-bold text-[#4A2810] leading-tight mb-6">
-                Actualidad y <span class="italic font-normal text-[#7A4F2D]">Noticias</span>
+                {{ __('layout.noticias_pub_titulo') }} <span class="italic font-normal text-[#7A4F2D]">{{ __('layout.noticias_pub_subtitulo') }}</span>
             </h2>
             <p class="text-[#7A4F2D] text-lg max-w-2xl mx-auto leading-relaxed italic opacity-90">
-                Sigue el día a día de las iniciativas, eventos y avisos importantes sobre la protección animal en nuestro municipio.
+                {{ __('layout.noticias_pub_descripcion') }}
             </p>
         </div>
     </div>
@@ -56,7 +56,7 @@
                     <div class="mt-auto pt-6 border-t border-[#F5E6D3]">
                         <a href="{{ route('noticias.show', $noticia->slug) }}" 
                            class="inline-flex items-center gap-3 text-[10px] font-bold uppercase tracking-[2px] text-[#7A4F2D] group-hover:text-[#D94F3D] transition-colors">
-                            Continuar leyendo
+                            {{ __('layout.noticias_pub_continuar') }}
                             <span class="w-8 h-8 rounded-full bg-[#F5E6D3] flex items-center justify-center group-hover:bg-[#D94F3D] group-hover:text-white transition-all transform group-hover:translate-x-1">
                                 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -71,8 +71,8 @@
                 <div class="w-20 h-20 bg-[#F0DEC4] rounded-full flex items-center justify-center mx-auto mb-6">
                     <span class="text-3xl">📭</span>
                 </div>
-                <h3 class="text-2xl font-serif text-[#4A2810] mb-2">No hay noticias hoy</h3>
-                <p class="text-[#7A4F2D]/60 italic">Vuelve pronto para conocer las novedades del municipio.</p>
+                <h3 class="text-2xl font-serif text-[#4A2810] mb-2">{{ __('layout.noticias_pub_vacia_titulo') }}</h3>
+                <p class="text-[#7A4F2D]/60 italic">{{ __('layout.noticias_pub_vacia_texto') }}</p>
             </div>
         @endforelse
     </div>
@@ -85,7 +85,6 @@
 </div>
 
 <style>
-    /* Personalización sutil para la paginación de Laravel */
     .pagination { @apply flex gap-2; }
     .page-item { @apply rounded-xl overflow-hidden; }
     .page-link { @apply border-none bg-transparent text-[#7A4F2D] font-bold text-xs; }

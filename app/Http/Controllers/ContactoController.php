@@ -33,12 +33,21 @@ class ContactoController extends Controller
     
     public function index()
     {
-        // Obtenemos todas las solicitudes, las no leídas primero
+        // 1. Obtenemos las solicitudes
         $solicitudes = SolicitudContacto::orderBy('leido', 'asc')
                         ->orderBy('created_at', 'desc')
                         ->get();
 
-        return view('admin.solicitudes.index', compact('solicitudes'));
+        // 2. Cargamos los gatos que coincidan con los nombres de las solicitudes
+        // para poder sacar su colonia.
+        $nombresGatos = $solicitudes->where('especie', 'gato')->pluck('gato_nombre')->unique();
+        
+        $gatosInfo = \App\Models\Gato::with('colonia')
+                        ->whereIn('nombre', $nombresGatos)
+                        ->get()
+                        ->keyBy('nombre'); // Lo indexamos por nombre para buscar rápido
+
+        return view('admin.solicitudes.index', compact('solicitudes', 'gatosInfo'));
     }
 
     public function markAsRead(\App\Models\SolicitudContacto $solicitud)

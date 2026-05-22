@@ -2,8 +2,8 @@
 
 @section('content')
 <div class="text-center mb-16">
-    <h1 class="text-5xl font-serif font-bold text-chocolate mb-4">Colonias Felinas</h1>
-    <p class="text-marron/70 max-w-2xl mx-auto italic">Selecciona una zona para conocer a los pequeños que buscan un hogar responsable.</p>
+    <h1 class="text-5xl font-serif font-bold text-chocolate mb-4">{{ __('layout.colonias_titulo') }}</h1>
+    <p class="text-marron/70 max-w-2xl mx-auto italic">{{ __('layout.colonias_subtitulo') }}</p>
 </div>
 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -17,9 +17,9 @@
         
         <div class="flex items-center justify-between border-t border-cremaClaro pt-6">
             <span class="text-[10px] uppercase tracking-widest font-bold text-coral">
-                {{ $colonia->gatos_count }} Gatos censados
+                {{ $colonia->gatos_count }} {{ __('layout.colonias_censados') }}
             </span>
-            <span class="text-chocolate font-bold text-sm group-hover:translate-x-2 transition-transform">Ver gatos →</span>
+            <span class="text-chocolate font-bold text-sm group-hover:translate-x-2 transition-transform">{{ __('layout.colonias_ver') }}</span>
         </div>
     </a>
     @endforeach
