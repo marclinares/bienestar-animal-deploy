@@ -13,7 +13,7 @@ class AdminSeeder extends Seeder
             ['email' => 'admin@ayuntamiento.es'],
             [
                 'name'     => 'Administrador',
-                'password' => bcrypt('tu_contraseña'),
+                'password' => bcrypt('prueba'),
                 'role'     => 'admin',
             ]
         );
