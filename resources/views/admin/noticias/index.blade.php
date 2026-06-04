@@ -3,16 +3,16 @@
 @section('content')
 <div class="mb-10 flex items-center justify-between">
     <div>
-        <a href="{{ route('dashboard') }}" class="text-marron text-xs font-bold uppercase tracking-widest hover:text-orange-600 transition-colors">← Volver al panel</a>
-        <h1 class="text-3xl font-serif font-bold text-chocolate mt-4">Gestión de Noticias</h1>
-        <p class="text-marron/60 font-medium">Administra las noticias y avisos del ayuntamiento</p>
+        <a href="{{ route('dashboard') }}" class="text-marron text-xs font-bold uppercase tracking-widest hover:text-orange-600 transition-colors">{{ __('layout.admin_noticias_volver') }}</a>
+        <h1 class="text-3xl font-serif font-bold text-chocolate mt-4">{{ __('layout.admin_noticias_titulo') }}</h1>
+        <p class="text-marron/60 font-medium">{{ __('layout.admin_noticias_subtitulo') }}</p>
     </div>
     <a href="{{ route('admin.noticias.create') }}"
         class="flex items-center gap-2 bg-orange-600 hover:bg-[#4A2810] text-white text-xs font-bold uppercase tracking-widest px-6 py-3 rounded-xl transition-all shadow-lg">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path d="M12 4v16m8-8H4" stroke-width="2" stroke-linecap="round"/>
         </svg>
-        Nueva noticia
+        {{ __('layout.admin_noticias_nueva') }}
     </a>
 </div>
 
@@ -28,10 +28,10 @@
         <table class="w-full text-left">
             <thead>
                 <tr class="bg-[#F5E6D3]/30 text-marron text-[10px] uppercase tracking-[2px] font-bold">
-                    <th class="px-8 py-4">Título</th>
-                    <th class="px-8 py-4">Estado</th>
-                    <th class="px-8 py-4">Fecha</th>
-                    <th class="px-8 py-4 text-right">Acciones</th>
+                    <th class="px-8 py-4">{{ __('layout.admin_noticias_th_titulo') }}</th>
+                    <th class="px-8 py-4">{{ __('layout.admin_noticias_th_estado') }}</th>
+                    <th class="px-8 py-4">{{ __('layout.admin_noticias_th_fecha') }}</th>
+                    <th class="px-8 py-4 text-right">{{ __('layout.admin_noticias_th_acciones') }}</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-[#F0DEC4]">
@@ -53,9 +53,9 @@
                     </td>
                     <td class="px-8 py-5">
                         @if($noticia->publicado)
-                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-[10px] font-bold uppercase">Publicada</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-[10px] font-bold uppercase">{{ __('layout.admin_noticias_publicada') }}</span>
                         @else
-                            <span class="px-3 py-1 bg-gray-100 text-gray-500 rounded-full text-[10px] font-bold uppercase">Borrador</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-500 rounded-full text-[10px] font-bold uppercase">{{ __('layout.admin_noticias_borrador') }}</span>
                         @endif
                     </td>
                     <td class="px-8 py-5 text-marron text-sm">
@@ -70,7 +70,7 @@
                                 </svg>
                             </a>
                             <form action="{{ route('admin.noticias.destroy', $noticia) }}" method="POST"
-                                onsubmit="return confirm('¿Eliminar esta noticia? Esta acción no se puede deshacer.')">
+                                onsubmit="return confirm('{{ __('layout.admin_noticias_confirmar') }}')">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="text-marron hover:text-[#D94F3D] transition-colors p-1" title="Eliminar">
@@ -85,7 +85,7 @@
                 @empty
                 <tr>
                     <td colspan="4" class="px-8 py-12 text-center text-marron/50 italic">
-                        No hay noticias todavía. ¡Crea la primera!
+                        {{ __('layout.admin_noticias_vacia') }}
                     </td>
                 </tr>
                 @endforelse

@@ -5,17 +5,16 @@
     <div class="mb-8 flex items-center justify-between">
         <div>
             <a href="{{ route('colonias.show', $gato->colonia_id) }}" class="text-[#7A4F2D] text-sm font-bold flex items-center gap-1 hover:text-[#D94F3D] mb-2 transition-colors">
-                ← Volver a la colonia
+                {{ __('layout.admin_gato_edit_volver') }}
             </a>
-            <h1 class="text-3xl font-serif font-bold text-[#4A2810]">Actualizar Registro</h1>
+            <h1 class="text-3xl font-serif font-bold text-[#4A2810]">{{ __('layout.admin_gato_edit_titulo') }}</h1>
             <p class="text-[#7A4F2D]/60 text-xs font-bold uppercase tracking-widest">ID Felino: #GA-{{ $gato->id }}</p>
         </div>
     </div>
 
-    {{-- Errores de validación --}}
     @if ($errors->any())
         <div class="mb-6 bg-red-50 border border-red-200 rounded-2xl p-4">
-            <p class="text-xs font-bold uppercase tracking-widest text-red-600 mb-2">Corrige los siguientes errores:</p>
+            <p class="text-xs font-bold uppercase tracking-widest text-red-600 mb-2">{{ __('layout.admin_gato_edit_errores') }}</p>
             <ul class="list-disc list-inside space-y-1">
                 @foreach ($errors->all() as $error)
                     <li class="text-sm text-red-500">{{ $error }}</li>
@@ -29,22 +28,22 @@
             @csrf
             @method('PUT')
 
-            {{-- SECCIÓN 01: Datos --}}
+            {{-- SECCIÓN 01 --}}
             <div class="space-y-6">
                 <div class="flex items-center gap-2 border-b border-[#F0DEC4] pb-2">
                     <span class="text-[#D94F3D] font-serif italic text-xl">01.</span>
-                    <h3 class="text-sm font-bold uppercase tracking-widest text-[#4A2810]">Información del Felino</h3>
+                    <h3 class="text-sm font-bold uppercase tracking-widest text-[#4A2810]">{{ __('layout.admin_gato_edit_s01') }}</h3>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div class="space-y-2">
-                        <label class="block text-xs font-bold uppercase tracking-widest text-[#7A4F2D] ml-1">Nombre</label>
+                        <label class="block text-xs font-bold uppercase tracking-widest text-[#7A4F2D] ml-1">{{ __('layout.admin_gato_edit_nombre') }}</label>
                         <input type="text" name="nombre" value="{{ old('nombre', $gato->nombre) }}" required
                             class="w-full rounded-2xl border-[#F0DEC4] bg-[#F5E6D3]/10 px-4 py-3 text-[#4A2810] focus:ring-[#D94F3D] focus:border-[#D94F3D]">
                     </div>
 
                     <div class="space-y-2">
-                        <label class="block text-xs font-bold uppercase tracking-widest text-[#7A4F2D] ml-1">Colonia Asignada</label>
+                        <label class="block text-xs font-bold uppercase tracking-widest text-[#7A4F2D] ml-1">{{ __('layout.admin_gato_edit_colonia') }}</label>
                         <select name="colonia_id" class="w-full rounded-2xl border-[#F0DEC4] bg-[#F5E6D3]/10 px-4 py-3 text-[#4A2810] focus:ring-[#D94F3D] focus:border-[#D94F3D]">
                             @foreach($colonias as $colonia)
                                 <option value="{{ $colonia->id }}" {{ old('colonia_id', $gato->colonia_id) == $colonia->id ? 'selected' : '' }}>
@@ -55,60 +54,57 @@
                     </div>
 
                     <div class="space-y-2">
-                        <label class="block text-xs font-bold uppercase tracking-widest text-[#7A4F2D] ml-1">Raza o Capa</label>
+                        <label class="block text-xs font-bold uppercase tracking-widest text-[#7A4F2D] ml-1">{{ __('layout.admin_gato_edit_raza') }}</label>
                         <input type="text" name="raza" value="{{ old('raza', $gato->raza) }}"
-                            class="w-full rounded-2xl border-[#F0DEC4] bg-[#F5E6D3]/10 px-4 py-3 text-[#4A2810] focus:ring-[#D94F3D] placeholder-[#7A4F2D]/30" placeholder="Ej: Común europeo">
+                            class="w-full rounded-2xl border-[#F0DEC4] bg-[#F5E6D3]/10 px-4 py-3 text-[#4A2810] focus:ring-[#D94F3D] placeholder-[#7A4F2D]/30"
+                            placeholder="{{ __('layout.admin_gato_edit_raza_ph') }}">
                     </div>
 
                     <div class="grid grid-cols-2 gap-4">
                         <div class="space-y-2">
-                            <label class="block text-xs font-bold uppercase tracking-widest text-[#7A4F2D] ml-1">Edad aprox.</label>
+                            <label class="block text-xs font-bold uppercase tracking-widest text-[#7A4F2D] ml-1">{{ __('layout.admin_gato_edit_edad') }}</label>
                             <input type="number" name="edad" value="{{ old('edad', $gato->edad) }}"
                                 class="w-full rounded-2xl border-[#F0DEC4] bg-[#F5E6D3]/10 px-4 py-3 text-[#4A2810] focus:ring-[#D94F3D]">
                         </div>
                         <div class="space-y-2">
-                            <label class="block text-xs font-bold uppercase tracking-widest text-[#7A4F2D] ml-1">Estado</label>
+                            <label class="block text-xs font-bold uppercase tracking-widest text-[#7A4F2D] ml-1">{{ __('layout.admin_gato_edit_estado') }}</label>
                             <select name="estado" class="w-full rounded-2xl border-[#F0DEC4] bg-[#F5E6D3]/10 px-4 py-3 text-[#4A2810] focus:ring-[#D94F3D]">
-                                <option value="disponible" {{ old('estado', $gato->estado) == 'disponible' ? 'selected' : '' }}>Disponible</option>
-                                <option value="adoptado"   {{ old('estado', $gato->estado) == 'adoptado'   ? 'selected' : '' }}>Adoptado</option>
+                                <option value="disponible" {{ old('estado', $gato->estado) == 'disponible' ? 'selected' : '' }}>{{ __('layout.admin_gato_edit_disponible') }}</option>
+                                <option value="adoptado"   {{ old('estado', $gato->estado) == 'adoptado'   ? 'selected' : '' }}>{{ __('layout.admin_gato_edit_adoptado') }}</option>
                             </select>
                         </div>
                     </div>
 
                     <div class="md:col-span-2 space-y-2">
-                        <label class="block text-xs font-bold uppercase tracking-widest text-[#7A4F2D] ml-1">Descripción / Notas médicas</label>
+                        <label class="block text-xs font-bold uppercase tracking-widest text-[#7A4F2D] ml-1">{{ __('layout.admin_gato_edit_descripcion') }}</label>
                         <textarea name="descripcion" rows="3"
                             class="w-full rounded-2xl border-[#F0DEC4] bg-[#F5E6D3]/10 px-4 py-3 text-[#4A2810] focus:ring-[#D94F3D]">{{ old('descripcion', $gato->descripcion) }}</textarea>
                     </div>
                 </div>
             </div>
 
-            {{-- SECCIÓN 02: Galería --}}
+            {{-- SECCIÓN 02 --}}
             <div class="pt-8 border-t border-[#F0DEC4] space-y-6">
                 <div class="flex items-center justify-between border-b border-[#F0DEC4] pb-2">
                     <div class="flex items-center gap-2">
                         <span class="text-[#D94F3D] font-serif italic text-xl">02.</span>
-                        <h3 class="text-sm font-bold uppercase tracking-widest text-[#4A2810]">Galería Multimedia</h3>
+                        <h3 class="text-sm font-bold uppercase tracking-widest text-[#4A2810]">{{ __('layout.admin_gato_edit_s02') }}</h3>
                     </div>
-                    {{-- Contador dinámico --}}
                     <span id="contador-fotos" class="text-xs font-bold text-[#7A4F2D] bg-[#F5E6D3] px-3 py-1 rounded-full">
                         {{ $gato->fotos->count() }}/3 fotos
                     </span>
                 </div>
 
                 <p class="text-[10px] text-[#7A4F2D]/60 uppercase font-bold tracking-tighter">
-                    Marca el icono 🗑 para eliminar una foto al guardar. Puedes subir hasta {{ 3 - $gato->fotos->count() }} foto(s) nueva(s).
+                    {{ str_replace(':n', 3 - $gato->fotos->count(), __('layout.admin_gato_edit_galeria_info')) }}
                 </p>
 
-                {{-- Grid de fotos actuales --}}
                 <div class="grid grid-cols-2 md:grid-cols-3 gap-4" id="grid-fotos">
-
                     @foreach($gato->fotos as $foto)
                     <div class="relative group aspect-square" id="foto-actual-{{ $foto->id }}">
                         <img src="{{ asset('storage/' . $foto->ruta) }}"
                             class="w-full h-full object-cover rounded-2xl border border-[#F0DEC4] transition-all group-hover:brightness-75 shadow-sm">
 
-                        {{-- Checkbox eliminar --}}
                         <label class="absolute top-2 right-2 cursor-pointer z-10">
                             <input type="checkbox" name="eliminar_fotos[]" value="{{ $foto->id }}"
                                 class="hidden peer" onchange="toggleEliminar(this, {{ $foto->id }})">
@@ -121,25 +117,22 @@
                             </div>
                         </label>
 
-                        {{-- Overlay "Será eliminada" --}}
                         <div id="overlay-{{ $foto->id }}"
                             class="absolute inset-0 rounded-2xl bg-[#D94F3D]/60 hidden items-center justify-center pointer-events-none">
                             <span class="text-white text-[10px] font-bold uppercase tracking-widest bg-[#D94F3D] px-3 py-1 rounded-full">
-                                Se eliminará
+                                {{ __('layout.admin_gato_edit_se_eliminara') }}
                             </span>
                         </div>
 
                         <div class="absolute bottom-2 left-2 pointer-events-none">
-                            <span class="text-[8px] font-bold text-white uppercase bg-black/40 px-2 py-0.5 rounded-md backdrop-blur-sm shadow-sm">Subida</span>
+                            <span class="text-[8px] font-bold text-white uppercase bg-black/40 px-2 py-0.5 rounded-md backdrop-blur-sm shadow-sm">{{ __('layout.admin_gato_edit_subida') }}</span>
                         </div>
                     </div>
                     @endforeach
 
-                    {{-- Slots para nuevas fotos --}}
                     <div id="new-previews" class="contents"></div>
                 </div>
 
-                {{-- Uploader --}}
                 @if($gato->fotos->count() < 3)
                 <div id="uploader-wrap" class="mt-4">
                     <label id="uploader-label" class="relative flex flex-col items-center justify-center w-full py-8 rounded-2xl border-2 border-dashed border-[#F0DEC4] bg-[#F5E6D3]/5 hover:bg-[#F5E6D3]/20 transition-all cursor-pointer group">
@@ -151,9 +144,9 @@
                                     <path d="M12 4v16m8-8H4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </div>
-                            <span class="text-[11px] font-bold uppercase tracking-widest text-[#7A4F2D]">Añadir nuevas imágenes</span>
+                            <span class="text-[11px] font-bold uppercase tracking-widest text-[#7A4F2D]">{{ __('layout.admin_gato_edit_anadir') }}</span>
                             <p class="text-[9px] text-[#7A4F2D]/50 italic" id="huecos-label">
-                                {{ 3 - $gato->fotos->count() }} hueco(s) disponible(s) · Máximo 3 fotos totales
+                                {{ str_replace(':n', 3 - $gato->fotos->count(), __('layout.admin_gato_edit_huecos')) }}
                             </p>
                         </div>
                     </label>
@@ -161,7 +154,7 @@
                 @else
                 <div id="uploader-wrap">
                     <p id="limite-msg" class="text-center text-xs text-[#7A4F2D]/60 font-bold uppercase tracking-widest py-4 bg-[#F5E6D3]/30 rounded-2xl">
-                        Límite de 3 fotos alcanzado · Elimina alguna para poder subir nuevas
+                        {{ __('layout.admin_gato_edit_limite') }}
                     </p>
                 </div>
                 @endif
@@ -171,11 +164,11 @@
             <div class="flex items-center justify-end gap-6 pt-10 border-t border-[#F0DEC4]">
                 <a href="{{ route('colonias.show', $gato->colonia_id) }}"
                     class="text-xs font-bold uppercase tracking-widest text-[#7A4F2D] hover:text-[#D94F3D] transition-colors">
-                    Descartar cambios
+                    {{ __('layout.admin_gato_edit_descartar') }}
                 </a>
                 <button type="submit"
                     class="bg-[#D94F3D] text-white px-12 py-4 rounded-2xl font-bold shadow-lg hover:bg-[#4A2810] hover:-translate-y-1 transition-all active:scale-95 flex items-center gap-2 group">
-                    <span>Guardar Actualización</span>
+                    <span>{{ __('layout.admin_gato_edit_guardar') }}</span>
                     <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-width="2.5" stroke-linecap="round"/>
                     </svg>
@@ -187,6 +180,9 @@
 
 <script>
 const totalActuales = {{ $gato->fotos->count() }};
+const textoHuecos   = "{{ __('layout.admin_gato_edit_huecos') }}";
+const textoLimite   = "{{ __('layout.admin_gato_edit_limite') }}";
+const textoNueva    = "{{ __('layout.admin_gato_edit_nueva') }}";
 let marcadasParaEliminar = 0;
 let nuevasSeleccionadas  = 0;
 
@@ -209,14 +205,12 @@ function actualizarUI() {
         if (labelEl)   labelEl.classList.add('hidden');
         if (limiteMsg) limiteMsg.classList.remove('hidden');
         else {
-            wrap.innerHTML = `<p id="limite-msg" class="text-center text-xs text-[#7A4F2D]/60 font-bold uppercase tracking-widest py-4 bg-[#F5E6D3]/30 rounded-2xl">
-                Límite de 3 fotos alcanzado · Elimina alguna para poder subir nuevas
-            </p>`;
+            wrap.innerHTML = `<p id="limite-msg" class="text-center text-xs text-[#7A4F2D]/60 font-bold uppercase tracking-widest py-4 bg-[#F5E6D3]/30 rounded-2xl">${textoLimite}</p>`;
         }
     } else {
         if (labelEl)   labelEl.classList.remove('hidden');
         if (limiteMsg) limiteMsg.classList.add('hidden');
-        if (huecosLbl) huecosLbl.textContent = huecos + ' hueco(s) disponible(s) · Máximo 3 fotos totales';
+        if (huecosLbl) huecosLbl.textContent = textoHuecos.replace(':n', huecos);
     }
 }
 
@@ -250,7 +244,7 @@ function handleFiles(files) {
                 <img src="${e.target.result}"
                     class="w-full h-full object-cover rounded-2xl border-2 border-[#D94F3D]/40 ring-4 ring-[#D94F3D]/10 shadow-md">
                 <div class="absolute bottom-2 left-2">
-                    <span class="text-[8px] font-bold text-white uppercase bg-[#D94F3D] px-2 py-0.5 rounded-md shadow-sm">Nueva</span>
+                    <span class="text-[8px] font-bold text-white uppercase bg-[#D94F3D] px-2 py-0.5 rounded-md shadow-sm">${textoNueva}</span>
                 </div>
             `;
             container.appendChild(div);

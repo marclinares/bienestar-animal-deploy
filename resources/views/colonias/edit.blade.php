@@ -5,17 +5,18 @@
     <div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
             <a href="{{ route('colonias.index') }}" class="text-[#7A4F2D] text-sm font-bold flex items-center gap-1 hover:text-[#D94F3D] transition-colors mb-4">
-                ← Cancelar y volver
+                {{ __('layout.admin_col_edit_volver') }}
             </a>
-            <h1 class="text-3xl font-serif font-bold text-[#4A2810]">Editar Expediente</h1>
-            <p class="text-[#7A4F2D]/70 font-medium italic">Actualizando información de: <span class="text-[#D94F3D]">{{ $colonia->nombre }}</span></p>
+            <h1 class="text-3xl font-serif font-bold text-[#4A2810]">{{ __('layout.admin_col_edit_titulo') }}</h1>
+            <p class="text-[#7A4F2D]/70 font-medium italic">{{ __('layout.admin_col_edit_subtitulo') }} <span class="text-[#D94F3D]">{{ $colonia->nombre }}</span></p>
         </div>
 
-        <form action="{{ route('colonias.destroy', $colonia) }}" method="POST" onsubmit="return confirm('¿Está seguro de que desea eliminar esta colonia y todos sus registros asociados? Esta acción es irreversible.');">
+        <form action="{{ route('colonias.destroy', $colonia) }}" method="POST"
+            onsubmit="return confirm('{{ __('layout.admin_col_edit_confirmar') }}');">
             @csrf
             @method('DELETE')
             <button type="submit" class="text-[10px] font-bold text-[#D94F3D] border border-[#D94F3D]/30 px-4 py-2 rounded-xl hover:bg-[#D94F3D] hover:text-white transition-all uppercase tracking-widest">
-                Eliminar Colonia
+                {{ __('layout.admin_col_edit_eliminar') }}
             </button>
         </form>
     </div>
@@ -24,7 +25,7 @@
         <div class="bg-[#7A4F2D] px-8 py-5 border-b border-[#F0DEC4] flex justify-between items-center">
             <div class="flex items-center gap-3 text-[#F5E6D3]">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" stroke-width="2"/></svg>
-                <span class="text-xs font-bold uppercase tracking-[3px]">Modo Edición Administrativa</span>
+                <span class="text-xs font-bold uppercase tracking-[3px]">{{ __('layout.admin_col_edit_modo') }}</span>
             </div>
             <span class="text-[10px] text-[#F5E6D3]/50 font-mono">ID: #COL-{{ $colonia->id }}</span>
         </div>
@@ -36,7 +37,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div class="space-y-2">
                     <label for="nombre" class="block text-xs font-bold uppercase tracking-widest text-[#7A4F2D] ml-1">
-                        Nombre de la Colonia
+                        {{ __('layout.admin_col_edit_nombre') }}
                     </label>
                     <input type="text" name="nombre" id="nombre" value="{{ old('nombre', $colonia->nombre) }}" required
                         class="block w-full rounded-2xl border-[#F0DEC4] bg-[#F5E6D3]/10 px-4 py-3 text-[#4A2810] focus:border-[#D94F3D] focus:ring-[#D94F3D] transition-all">
@@ -47,7 +48,7 @@
 
                 <div class="space-y-2">
                     <label for="persona_responsable" class="block text-xs font-bold uppercase tracking-widest text-[#7A4F2D] ml-1">
-                        Persona Responsable
+                        {{ __('layout.admin_col_edit_responsable') }}
                     </label>
                     <input type="text" name="persona_responsable" id="persona_responsable" value="{{ old('persona_responsable', $colonia->persona_responsable) }}" required
                         class="block w-full rounded-2xl border-[#F0DEC4] bg-[#F5E6D3]/10 px-4 py-3 text-[#4A2810] focus:border-[#D94F3D] focus:ring-[#D94F3D] transition-all">
@@ -58,8 +59,8 @@
 
                 <div class="space-y-2">
                     <label for="telefono" class="block text-xs font-bold uppercase tracking-widest text-[#7A4F2D] ml-1 flex items-center gap-1">
-                        Teléfono de Contacto 
-                        <span class="normal-case text-[10px] tracking-normal opacity-60">(Opcional)</span>
+                        {{ __('layout.admin_col_edit_telefono') }}
+                        <span class="normal-case text-[10px] tracking-normal opacity-60">({{ app()->getLocale() === 'ca' ? 'Opcional' : 'Opcional' }})</span>
                     </label>
                     <input type="tel" name="telefono" id="telefono" value="{{ old('telefono', $colonia->telefono) }}"
                         class="block w-full rounded-2xl border-[#F0DEC4] bg-[#F5E6D3]/10 px-4 py-3 text-[#4A2810] focus:border-[#D94F3D] focus:ring-[#D94F3D] transition-all"
@@ -71,7 +72,7 @@
 
                 <div class="space-y-2">
                     <label for="ubicacion" class="block text-xs font-bold uppercase tracking-widest text-[#7A4F2D] ml-1">
-                        Ubicación Exacta
+                        {{ __('layout.admin_col_edit_ubicacion') }}
                     </label>
                     <input type="text" name="ubicacion" id="ubicacion" value="{{ old('ubicacion', $colonia->ubicacion) }}" required
                         class="block w-full rounded-2xl border-[#F0DEC4] bg-[#F5E6D3]/10 px-4 py-3 text-[#4A2810] focus:border-[#D94F3D] focus:ring-[#D94F3D] transition-all">
@@ -83,11 +84,11 @@
 
             <div class="flex items-center justify-end gap-4 pt-6 border-t border-[#F0DEC4]">
                 <a href="{{ route('colonias.index') }}" class="text-sm font-bold text-[#7A4F2D]/60 hover:text-[#7A4F2D]">
-                    Descartar cambios
+                    {{ __('layout.admin_col_edit_descartar') }}
                 </a>
                 <button type="submit" class="bg-[#D94F3D] text-white px-10 py-4 rounded-2xl font-bold shadow-lg hover:bg-[#b93d2f] transition-all active:scale-95 flex items-center gap-2">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    Guardar Cambios
+                    {{ __('layout.admin_col_edit_guardar') }}
                 </button>
             </div>
         </form>

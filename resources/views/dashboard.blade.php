@@ -4,22 +4,23 @@
 <div class="py-2">
     <div class="mb-10 flex items-center justify-between">
         <div>
-            <h1 class="text-3xl font-serif font-bold text-[#4A2810]">Panel de Control</h1>
-            <p class="text-[#7A4F2D]/70 font-medium">Gestión de Bienestar Animal • Ayuntamiento</p>
+            <h1 class="text-3xl font-serif font-bold text-[#4A2810]">{{ __('layout.dash_titulo') }}</h1>
+            <p class="text-[#7A4F2D]/70 font-medium">{{ __('layout.dash_subtitulo') }}</p>
         </div>
         <div class="hidden md:block text-right">
-            <span class="block text-xs font-bold uppercase tracking-widest text-[#7A4F2D]/40">Usuario actual</span>
+            <span class="block text-xs font-bold uppercase tracking-widest text-[#7A4F2D]/40">{{ __('layout.dash_usuario') }}</span>
             <span class="text-[#4A2810] font-bold">{{ Auth::user()->name }}</span>
         </div>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12"> <div class="bg-white p-6 rounded-3xl border border-[#F0DEC4] shadow-sm flex items-center gap-5 hover:shadow-md transition-shadow">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+        <div class="bg-white p-6 rounded-3xl border border-[#F0DEC4] shadow-sm flex items-center gap-5 hover:shadow-md transition-shadow">
             <div class="p-4 bg-[#F5E6D3] rounded-2xl text-[#7A4F2D]">
                 <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" stroke-width="2"/></svg>
             </div>
             <div>
                 <span class="block text-3xl font-bold text-[#4A2810] leading-none">{{ $totalColonias }}</span>
-                <span class="text-[10px] font-bold uppercase tracking-[2px] text-[#7A4F2D]/60 mt-1 block">Colonias</span>
+                <span class="text-[10px] font-bold uppercase tracking-[2px] text-[#7A4F2D]/60 mt-1 block">{{ __('layout.dash_colonias') }}</span>
             </div>
         </div>
 
@@ -29,7 +30,7 @@
             </div>
             <div>
                 <span class="block text-3xl font-bold text-[#4A2810] leading-none">{{ $totalGatos }}</span>
-                <span class="text-[10px] font-bold uppercase tracking-[2px] text-[#7A4F2D]/60 mt-1 block">Gatos</span>
+                <span class="text-[10px] font-bold uppercase tracking-[2px] text-[#7A4F2D]/60 mt-1 block">{{ __('layout.dash_gatos') }}</span>
             </div>
         </div>
 
@@ -39,7 +40,7 @@
             </div>
             <div>
                 <span class="block text-3xl font-bold text-[#4A2810] leading-none">{{ $totalPerros }}</span>
-                <span class="text-[10px] font-bold uppercase tracking-[2px] text-[#7A4F2D]/60 mt-1 block">Perros</span>
+                <span class="text-[10px] font-bold uppercase tracking-[2px] text-[#7A4F2D]/60 mt-1 block">{{ __('layout.dash_perros') }}</span>
             </div>
         </div>
 
@@ -49,24 +50,22 @@
             </div>
             <div>
                 <span class="block text-3xl font-bold text-[#4A2810] leading-none">{{ $totalNoticias ?? 0 }}</span>
-                <span class="text-[10px] font-bold uppercase tracking-[2px] text-[#7A4F2D]/60 mt-1 block">Noticias</span>
+                <span class="text-[10px] font-bold uppercase tracking-[2px] text-[#7A4F2D]/60 mt-1 block">{{ __('layout.dash_noticias') }}</span>
             </div>
         </div>
     </div>
 
     <div class="mb-6">
-        <h2 class="text-xs font-bold uppercase tracking-[3px] text-[#7A4F2D]/50 mb-6">Módulos de Gestión</h2>
+        <h2 class="text-xs font-bold uppercase tracking-[3px] text-[#7A4F2D]/50 mb-6">{{ __('layout.dash_modulos') }}</h2>
         
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-            
+
             <a href="{{ route('admin.noticias.index') }}" class="group relative overflow-hidden bg-orange-600 p-10 rounded-[2.5rem] shadow-xl hover:scale-[1.01] transition-all">
                 <div class="relative z-10">
-                    <h3 class="text-3xl font-serif font-bold text-white mb-3">Noticias y Avisos</h3>
-                    <p class="text-white/80 text-sm mb-8 max-w-xs leading-relaxed">
-                        Publica noticias, eventos del centro y avisos importantes para la ciudadanía.
-                    </p>
+                    <h3 class="text-3xl font-serif font-bold text-white mb-3">{{ __('layout.dash_mod_noticias_titulo') }}</h3>
+                    <p class="text-white/80 text-sm mb-8 max-w-xs leading-relaxed">{{ __('layout.dash_mod_noticias_desc') }}</p>
                     <div class="inline-flex items-center gap-3 bg-white px-6 py-3 rounded-xl text-orange-600 font-bold text-xs uppercase tracking-widest group-hover:bg-[#4A2810] group-hover:text-white transition-colors">
-                        Gestionar Noticias
+                        {{ __('layout.dash_mod_noticias_btn') }}
                         <span>📰</span>
                     </div>
                 </div>
@@ -77,12 +76,10 @@
 
             <a href="{{ route('colonias.index') }}" class="group relative overflow-hidden bg-[#7A4F2D] p-10 rounded-[2.5rem] shadow-xl hover:scale-[1.01] transition-all">
                 <div class="relative z-10">
-                    <h3 class="text-3xl font-serif font-bold text-[#F5E6D3] mb-3">Colonias</h3>
-                    <p class="text-[#F5E6D3]/70 text-sm mb-8 max-w-xs leading-relaxed">
-                        Censo de colonias, control de responsables y seguimiento de la población felina municipal.
-                    </p>
+                    <h3 class="text-3xl font-serif font-bold text-[#F5E6D3] mb-3">{{ __('layout.dash_mod_colonias_titulo') }}</h3>
+                    <p class="text-[#F5E6D3]/70 text-sm mb-8 max-w-xs leading-relaxed">{{ __('layout.dash_mod_colonias_desc') }}</p>
                     <div class="inline-flex items-center gap-3 bg-white/10 px-6 py-3 rounded-xl backdrop-blur-md text-[#F5E6D3] font-bold text-xs uppercase tracking-widest group-hover:bg-[#D94F3D] transition-colors">
-                        Acceder al Censo
+                        {{ __('layout.dash_mod_colonias_btn') }}
                         <span>→</span>
                     </div>
                 </div>
@@ -93,12 +90,10 @@
 
             <a href="{{ route('perros.index') }}" class="group relative overflow-hidden bg-white p-10 rounded-[2.5rem] border border-[#F0DEC4] shadow-sm hover:border-[#D94F3D] transition-all">
                 <div class="relative z-10">
-                    <h3 class="text-3xl font-serif font-bold text-[#4A2810] mb-3">Perros</h3>
-                    <p class="text-[#7A4F2D]/70 text-sm mb-8 max-w-xs leading-relaxed">
-                        Administración del censo de perros, gestión de fichas para el portal público y seguimiento de adopciones.
-                    </p>
+                    <h3 class="text-3xl font-serif font-bold text-[#4A2810] mb-3">{{ __('layout.dash_mod_perros_titulo') }}</h3>
+                    <p class="text-[#7A4F2D]/70 text-sm mb-8 max-w-xs leading-relaxed">{{ __('layout.dash_mod_perros_desc') }}</p>
                     <div class="inline-flex items-center gap-3 bg-[#D94F3D] px-6 py-3 rounded-xl text-white font-bold text-xs uppercase tracking-widest group-hover:bg-[#4A2810] transition-colors shadow-lg shadow-[#D94F3D]/20">
-                        Gestionar Perros
+                        {{ __('layout.dash_mod_perros_btn') }}
                         <span>→</span>
                     </div>
                 </div>
@@ -113,14 +108,11 @@
                         {{ $solicitudesPendientes }}
                     </div>
                 @endif
-                
                 <div class="relative z-10">
-                    <h3 class="text-3xl font-serif font-bold text-[#4A2810] mb-3">Solicitudes Adopción</h3>
-                    <p class="text-[#7A4F2D]/70 text-sm mb-8 max-w-xs leading-relaxed">
-                        Gestiona los interesados en adoptar animales específicos del centro.
-                    </p>
+                    <h3 class="text-3xl font-serif font-bold text-[#4A2810] mb-3">{{ __('layout.dash_mod_solicitudes_titulo') }}</h3>
+                    <p class="text-[#7A4F2D]/70 text-sm mb-8 max-w-xs leading-relaxed">{{ __('layout.dash_mod_solicitudes_desc') }}</p>
                     <div class="inline-flex items-center gap-3 bg-[#E8937A] px-6 py-3 rounded-xl text-white font-bold text-xs uppercase tracking-widest group-hover:bg-[#D94F3D] transition-colors shadow-lg">
-                        Ver Solicitudes
+                        {{ __('layout.dash_mod_solicitudes_btn') }}
                         <span>→</span>
                     </div>
                 </div>
@@ -132,14 +124,11 @@
                         {{ $mensajesGeneralesPendientes }}
                     </div>
                 @endif
-                
                 <div class="relative z-10">
-                    <h3 class="text-3xl font-serif font-bold text-[#4A2810] mb-3">Buzón General</h3>
-                    <p class="text-[#7A4F2D]/70 text-sm mb-8 max-w-xs leading-relaxed">
-                        Consultas ciudadanas, voluntarios y avisos generales del ayuntamiento.
-                    </p>
+                    <h3 class="text-3xl font-serif font-bold text-[#4A2810] mb-3">{{ __('layout.dash_mod_buzon_titulo') }}</h3>
+                    <p class="text-[#7A4F2D]/70 text-sm mb-8 max-w-xs leading-relaxed">{{ __('layout.dash_mod_buzon_desc') }}</p>
                     <div class="inline-flex items-center gap-3 bg-blue-500 px-6 py-3 rounded-xl text-white font-bold text-xs uppercase tracking-widest group-hover:bg-[#4A2810] transition-colors shadow-lg shadow-blue-500/20">
-                        Abrir Buzón
+                        {{ __('layout.dash_mod_buzon_btn') }}
                         <span>✉</span>
                     </div>
                 </div>
@@ -151,12 +140,10 @@
             @if(Auth::user()->isAdmin())
                 <a href="{{ route('users.create') }}" class="group relative overflow-hidden bg-white p-10 rounded-[2.5rem] border border-[#F0DEC4] shadow-sm hover:border-[#7A4F2D] transition-all">
                     <div class="relative z-10">
-                        <h3 class="text-3xl font-serif font-bold text-[#4A2810] mb-3">Usuarios</h3>
-                        <p class="text-[#7A4F2D]/70 text-sm mb-8 max-w-xs leading-relaxed">
-                            Administración de accesos. Crea nuevas cuentas para el personal del ayuntamiento.
-                        </p>
+                        <h3 class="text-3xl font-serif font-bold text-[#4A2810] mb-3">{{ __('layout.dash_mod_usuarios_titulo') }}</h3>
+                        <p class="text-[#7A4F2D]/70 text-sm mb-8 max-w-xs leading-relaxed">{{ __('layout.dash_mod_usuarios_desc') }}</p>
                         <div class="inline-flex items-center gap-3 bg-[#4A2810] px-6 py-3 rounded-xl text-white font-bold text-xs uppercase tracking-widest group-hover:bg-[#D94F3D] transition-colors shadow-lg">
-                            Añadir Usuario
+                            {{ __('layout.dash_mod_usuarios_btn') }}
                             <span>+</span>
                         </div>
                     </div>
